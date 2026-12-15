@@ -17,3 +17,5 @@ python3 prepare_hw8.py --source . --out ../HW8_ready
 ```
 
 The helper prompts for your predictions, executes the notebooks on synthetic data, and generates discussion drafts from the measured results. Review all checkpoint results and discussion drafts before committing the executed files. The helper has not been tested in this repository's runtime yet; the missing fraud Q2 must be recovered from the official lab.
+
+Automated execution completed. Notebook predictions and discussion drafts are AI-assisted suggestions, not personally recorded student responses. Review all results and obtain the official missing fraud checkpoint before submitting.
