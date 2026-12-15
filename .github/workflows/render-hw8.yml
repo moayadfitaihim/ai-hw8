@@ -1,0 +1,48 @@
+name: Render and verify HW8 notebook plots
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/render-hw8.yml'
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r student_score_lab/requirements.txt -r fraud_tree_lab/requirements.txt nbformat nbclient ipykernel matplotlib-inline
+      - name: Execute with inline plots and validate outputs
+        env:
+          MPLBACKEND: module://matplotlib_inline.backend_inline
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import nbformat
+          from nbclient import NotebookClient
+          paths = sorted(Path('student_score_lab/notebooks').glob('*.ipynb')) + list(Path('fraud_tree_lab/notebooks').glob('*.ipynb'))
+          for path in paths:
+              nb = nbformat.read(path, as_version=4)
+              for c in nb.cells:
+                  if c.cell_type == 'code':
+                      c.outputs = []
+                      c.execution_count = None
+              nb.cells.insert(0, nbformat.v4.new_code_cell('%matplotlib inline'))
+              NotebookClient(nb, timeout=300, kernel_name='python3', resources={'metadata':{'path':str(path.parent.resolve())}}).execute()
+              plots = sum('image/png' in o.get('data', {}) or 'image/svg+xml' in o.get('data', {}) for c in nb.cells if c.cell_type=='code' for o in c.outputs)
+              print(path, 'embedded plots:', plots, flush=True)
+              assert plots > 0, f'No embedded plots in {path}'
+              nbformat.write(nb, path)
+          PY
+      - name: Save rendered notebooks
+        run: |
+          find student_score_lab fraud_tree_lab -type d -name __pycache__ -prune -exec rm -rf {} +
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add student_score_lab fraud_tree_lab
+          git commit -m "Render notebook charts and remove Python cache files"
+          git push
