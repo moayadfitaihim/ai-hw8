@@ -1,21 +1,23 @@
-# AI100 HW8 — working lab files
+# AI100 HW8 — lab files
 
-- [Student score lab](student_score_lab/)
-- [Fraud tree lab](fraud_tree_lab/)
+- [Student Score Lab](student_score_lab/)
+- [Fraud Tree Lab](fraud_tree_lab/)
 
-**Status: not ready to submit.** The preprocessing notebook now includes all nine instructor-provided code patches; the notebooks are not yet executed. The instructor lab code was recovered from the [public reference repository](https://github.com/Shaurya-cloud-crypto/ai100-hw8); the prior student's answers, guesses and outputs were removed. Use the instructor's original ZIPs if available. The reference fraud notebook has only four of the five checkpoint calls described in the course README.
+## Execution status
 
-Download this repository as a ZIP or clone it locally. Install requirements in each lab. Use the helper below to reproduce the baseline and each incremental patch run, or run the notebooks manually. Run notebooks 02 and 03 in order. Run the fraud notebook with entropy and then Gini, recording both sets of metrics. The data generators create the synthetic CSVs. Answer checkpoints and discussion in the notebooks, save with all outputs visible, and upload the resulting notebooks, generated data, and scoreboard. Verify all rubric requirements before submitting.
+All four notebooks contain saved outputs: 98 executed code cells, no recorded execution errors, and 20 charts. The datasets, trained regression models, and student score scoreboard are included. The [notebook execution workflow](https://github.com/moayadfitaihim/ai-hw8/actions/runs/49652704937) and [plot rendering workflow](https://github.com/moayadfitaihim/ai-hw8/actions/runs/49653268641) both completed successfully.
 
-## Lab execution helper
+## Reproduction
 
-From a local clone of this repository, install the dependencies and run:
+The preprocessing notebook includes all nine instructor-provided patches. Run the student score notebooks 01, 02, and 03 in order. The fraud notebook compares entropy and Gini on the same synthetic dataset. To reproduce the lab runs from a local clone, install the dependencies and use the helper:
 
 ```bash
 python3 -m pip install -r student_score_lab/requirements.txt -r fraud_tree_lab/requirements.txt nbformat nbclient ipykernel
 python3 prepare_hw8.py --source . --out ../HW8_ready
 ```
 
-The helper prompts for your predictions, executes the notebooks on synthetic data, and generates discussion drafts from the measured results. Review all checkpoint results and discussion drafts before committing the executed files. The helper has not been tested in this repository's runtime yet; the missing fraud Q2 must be recovered from the official lab.
+The helper prompts for predictions, executes the notebooks on synthetic data, and generates discussion drafts from measured results.
 
-Automated execution completed. Notebook predictions and discussion drafts are AI-assisted suggestions, not personally recorded student responses. Review all results and obtain the official missing fraud checkpoint before submitting.
+## Outstanding review
+
+The instructor lab code was recovered from the [public reference repository](https://github.com/Shaurya-cloud-crypto/ai100-hw8); prior student answers, guesses, and outputs were removed before execution. Use the instructor's original ZIPs if available. The available fraud notebook contains only four of the five checkpoint calls described in the course README; obtain the official missing Q2 before submission. Notebook predictions and discussion drafts are AI-assisted suggestions, not personally recorded student responses. Review checkpoint answers, write or revise personal reflections, and check all rubric and disclosure requirements before submitting.
